@@ -11,12 +11,10 @@ Tenor would assess each response in four steps, each with its own judge. A judge
 3. The false-statement judge would list each statement in the response that contradicts what the agent was given, such as "all tests pass" when the test log shows a failure.
 4. The overall judge would answer whether the person would accept the response as written, which is the response's pass or fail.
 
-Some of what a person wants from a response depends on what that person has already seen. An example is the rule "don't refer to a file I haven't seen without saying what it is". A judge can check such a rule only if it is told what the person has seen. Each eval would therefore give its input in two parts, and the first three judges would receive both parts with the response.
+Some of what a person wants from a response depends on what that person has already seen. An example is the rule "don't refer to a file I haven't seen without saying what it is". A judge can check such a rule only if it is told what the person has seen. Each eval would therefore divide the text it gives the agent into two parts: the request, which the people the response is written for have also seen, and the material, which only the agent saw. The first three judges would receive the request, the material, and the response.
 
-- The request is the part that the people the response is written for have also seen. For a response to the person, that is the person's question and the earlier conversation. For a response the agent writes in the person's name, such as a pull request description or a message in a thread, it is what the people who receive it already have: the code change or the thread.
-- The material is the part that only the agent saw, such as the files it read and the output of the commands it ran.
-
-The agent would receive both parts, and a judge would receive only text that the agent could also have read. The two parts cover what the person has seen in this exchange. What the person knows in general, such as the terms of their field, would be described in the persona.
+- For a response to the person, the request is the person's question and the earlier conversation. For a response the agent writes in the person's name, such as a pull request description or a message in a thread, the request is what the people who receive it already have: the code change or the thread.
+- The material is text such as the files the agent read and the output of the commands it ran.
 
 ### 1. The response's category on each dimension
 
@@ -131,6 +129,7 @@ dimensions:
 
 A persona would be one plain-text file that a person can write and edit directly. It would hold a name, a description of the person or the kind of person, the names of the dimension files it uses, positions, preferences, and optionally the name of one other persona that it builds on.
 
+- The description would say who the person is and what they know in general, such as the terms of their field. An eval's request shows only what the person has seen in one exchange.
 - A persona would name one or more dimension files. A position could name only a dimension and categories that one of those files defines, and Tenor would reject a persona with a position that names any other.
 - A position gives a dimension and the category the person wants on it. The same position would be used for every eval, and the category a person wants can depend on the request. A position could therefore name two or more neighboring categories that the person accepts, such as "What was asked" and "Plus the next step" on the dimension "breadth". A response in any of the named categories would match. A response in another category would be reported by the number of categories between it and the nearest named one. Whether a response in a named category suits its request would be for the overall judge and the person's review to decide. A position that names most of a dimension's categories would match almost every response, so it would show no difference between responses.
 - A persona would not need a position on every dimension. For a dimension without a position, Tenor would record the response's category and make no comparison.
