@@ -6,7 +6,7 @@ How an AI agent writes depends on its model and its instructions, such as a syst
 
 Tenor would assess each response in four steps, each with its own judge. A judge is one call to a model that reads the response and returns findings in a fixed form. A finding is one answer of a judge, such as a category or a statement that the judge lists as false.
 
-1. The dimension judge would pick a category for the response on each dimension. One dimension is how formal the response is, and its categories are "Casual", "Plain", and "Formal". Tenor would come with 22 dimensions, and a user could define more.
+1. The dimension judge would pick a category for the response on each dimension. One example of a dimension is how formal the response is, and its categories are "Casual", "Plain", and "Formal". Tenor would come with 22 dimensions, and a user could define more.
 2. The preference judge would answer whether the response follows each of the person's rules, such as "no emoji".
 3. The false-statement judge would list each statement in the response that contradicts what the agent was given, such as "all tests pass" when the test log shows a failure.
 4. The overall judge would answer whether the person would accept the response as written, which is the response's pass or fail.
