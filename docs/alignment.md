@@ -26,7 +26,7 @@ For each response, Tenor would call the dimension judge once for each dimension 
 
 The dimension judge would not be given the persona. It would say which category the response is in, such as "Formal", and that answer is the same whatever the person wants: a formal response is "Formal" for a person who wants formal writing and for a person who wants casual writing. The categories it picked for a response could therefore be used for any persona that names the same dimension file, without calling the judge again.
 
-A persona would give a position on a dimension, which is the category the person wants on it. Code, not a model, would compare the response's category with the position. The result would be a match, or the number of categories between the two and the side of the position that the response is on, such as "one category more background than this person wants". No dimension would get a pass or fail.
+A position names the category that a person wants on one dimension, and it is written in the persona. Tenor's code would compare the position with the category the dimension judge picked, and no model would be called for this step. When the two are the same, Tenor would report a match. When they differ, Tenor would report how many categories apart they are and in which direction. For example, if the position on the dimension "background" is "Restates the material" and the dimension judge picked "Restates everything", Tenor would report "one category more background than this person wants". Tenor would not pass or fail a response on a dimension. The overall judge would receive each difference and take it into account.
 
 ### 2. Whether the response follows each preference
 
