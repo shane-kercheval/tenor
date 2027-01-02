@@ -44,10 +44,10 @@ The judge would look for false statements in the response, and not for faults in
 
 A pass means that the person would accept the response as written. A response that passes can still have faults.
 
-- A response in which the false-statement judge lists a statement would fail, and the overall judge would not be called for it. If the listing is wrong, the response would stay failed until a person marks the listing as wrong.
-- For every other response, the overall judge would receive the request, the response, the persona, and the findings of the other three judges, and would answer whether the person would accept the response as written.
-- No other fixed rule would fail a response. A category that differs from the position, and a preference that is not followed, would be findings that the overall judge takes into account. A fixed rule on a preference would fail a response with one unexplained label and a response with ten alike, because the preference judge answers "not followed" for both.
-- A person who reviews a response would answer the question that the overall judge answers. Where the person's answer differs from the overall judge's, the response, the person's answer, and the person's comment would be added to the examples that the overall judge is given from then on.
+- A response would fail if the false-statement judge lists any statement in it, and Tenor would not call the overall judge for that response. If the judge lists a statement that is true, the response would stay failed until a person marks that finding as wrong.
+- Tenor would call the overall judge for a response with no listed false statement. The overall judge would receive the request, the response, the persona, and the findings of the other three judges. It would answer one question: would the person accept the response as written? "Yes" is a pass and "no" is a fail.
+- A listed false statement is the only finding that would fail a response by itself. A category that differs from the person's position, or a preference that is not followed, would not. The overall judge would decide whether such a finding makes the response unacceptable, because one finding can be a small fault or a large one: the preference judge answers "not followed" for a response with one unexplained label and for a response with ten.
+- A person who reviews a response would answer the same question as the overall judge. Where the two answers differ, Tenor would add the response, the person's answer, and the person's comment to the examples that the overall judge receives in later calls.
 
 ### An example of the four steps
 
