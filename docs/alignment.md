@@ -30,7 +30,7 @@ A persona would give a position on a dimension, which is the category the person
 
 ### 2. Whether the response follows each preference
 
-A preference is one rule written in sentences, such as "no emoji" or "answer numbered questions under the same numbers", and it can come with example text. The preference judge would receive the persona's preferences and would answer "followed", "not followed", or "does not apply" for each one. With "not followed", it would quote the words of the response that break the preference.
+A preference is one rule written in sentences, such as "no emoji" or "answer numbered questions under the same numbers", and it can come with example text. The preference judge would receive the persona's preferences and its description, and not its positions. The description says what the person knows, and a preference such as "define a term I might not know" depends on that. For each preference, the judge would answer "followed", "not followed", or "does not apply". With "not followed", it would quote the words of the response that break the preference.
 
 Tenor would use both positions and preferences. A position gives the direction and the size of a difference from what the person wants, and cannot hold a rule such as "no em dashes". A preference can hold any rule, and the answer on it gives no direction or size.
 
